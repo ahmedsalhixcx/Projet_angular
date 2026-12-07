@@ -3,7 +3,11 @@
 <div class="container">
   @for (conf of filt(); track conf.id) {
     @if (conf.nbPlaces > 0) {
-      <app-card [conf]="conf"></app-card>
+      <app-card
+        [conf]="conf"
+        (likerFormatCard)="liker($event)"
+        (addToFavoritesCard)="addToFavorites($event)"
+       ></app-card>
     } @else {
       <p>Aucune place disponible pour {{conf.titre | uppercase}}</p>
     }

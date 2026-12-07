@@ -1,12 +1,15 @@
-import { Component } from '@angular/core';
-import { input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Conference } from '../../Models/conference';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-card',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './card.html',
   styleUrl: './card.css',
 })
 export class Card {
-  conf=input.required()
+  conf = input.required<Conference>();
+  likerFormatCard = output<Conference>();
+  addToFavoritesCard = output<Conference>();
+  
 }

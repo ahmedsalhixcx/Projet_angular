@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { Conference } from '../../Models/conference';
+import { Component, inject, signal } from '@angular/core';
+import { Conference } from '../../../Models/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Card } from '../card/card';
+import { Card } from '../../../core/card/card';
+import { ConferenceService } from '../../../services/conference-service';
 @Component({
   selector: 'app-conference-list',
   imports: [CommonModule, FormsModule, Card],
@@ -13,7 +14,21 @@ export class ConferenceList {
   x=signal(2);
   searchTerm: string = '';
   favoriteConferences: Conference[] = [];
-
+  conflist=signal<Conference[]>([]);
+  /////////////////
+  confServiceInject=inject(ConferenceService);
+  /////////////////
+  
+  
+  constructor(private conferenceService: ConferenceService) {
+    console.log(this.x());
+    this.x.set(3);
+    console.log(this.x());
+    this.x.set(3);
+    console.log(this.x());
+    this.x.update((value) => value + 1);
+    this.conflist.set(this.conferenceService.getConfList());
+  }
   confList:Conference[]=[{
 
    id: 1,
